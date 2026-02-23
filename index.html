@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPSS Net Takip Paneli</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 KPSS Net Takip</h1>
+            <p>Sürecini ölç, hedefine ulaş.</p>
+        </header>
+        <div class="target-section">
+            <div class="target-header">
+                <h3>Hedef Net: <span id="targetDisplay" style="color: var(--primary-color);">Belirlenmedi</span></h3>
+                <button id="setTargetBtn" class="small-btn">Hedef Belirle / Değiştir</button>
+            </div>
+            <div class="progress-bar-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <p id="progressText" class="progress-text">Hedefe %0 yaklaşıldı</p>
+        </div>
+
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <h3>Toplam Deneme</h3>
+                <p id="totalExams">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Ortalama Net (GY-GK)</h3>
+                <p id="avgNet">0.00</p>
+            </div>
+            <div class="stat-card">
+                <h3>En Yüksek Net</h3>
+                <p id="highestNet">0.00</p>
+            </div>
+        </div>
+
+        <div class="main-content">
+            
+            <section class="form-section">
+                <h2>Yeni Deneme Ekle</h2>
+                <form id="examForm">
+                    <div class="form-group">
+                        <label for="examDate">Tarih</label>
+                        <input type="date" id="examDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="publisher">Yayın Adı (Örn: Pegem, Yediiklim)</label>
+                        <input type="text" id="publisher" placeholder="Yayın adı girin" required>
+                    </div>
+
+                    <div class="score-inputs">
+                        <h4 style="margin-bottom: 10px; color: var(--primary-color);">Genel Yetenek</h4>
+                        <div class="score-group">
+                            <label>Türkçe (30 Soru)</label>
+                            <div class="input-row">
+                                <input type="number" id="trDogru" min="0" max="30" placeholder="Doğru" required>
+                                <input type="number" id="trYanlis" min="0" max="30" placeholder="Yanlış" required>
+                            </div>
+                        </div>
+                        <div class="score-group">
+                            <label>Matematik (30 Soru)</label>
+                            <div class="input-row">
+                                <input type="number" id="matDogru" min="0" max="30" placeholder="Doğru" required>
+                                <input type="number" id="matYanlis" min="0" max="30" placeholder="Yanlış" required>
+                            </div>
+                        </div>
+
+                        <h4 style="margin-top: 20px; margin-bottom: 10px; color: var(--primary-color);">Genel Kültür</h4>
+                        <div class="score-group">
+                            <label>Tarih (27 Soru)</label>
+                            <div class="input-row">
+                                <input type="number" id="tarDogru" min="0" max="27" placeholder="Doğru" required>
+                                <input type="number" id="tarYanlis" min="0" max="27" placeholder="Yanlış" required>
+                            </div>
+                        </div>
+                        <div class="score-group">
+                            <label>Coğrafya (18 Soru)</label>
+                            <div class="input-row">
+                                <input type="number" id="cogDogru" min="0" max="18" placeholder="Doğru" required>
+                                <input type="number" id="cogYanlis" min="0" max="18" placeholder="Yanlış" required>
+                            </div>
+                        </div>
+                        <div class="score-group">
+                            <label>Vatandaşlık (15 Soru)</label>
+                            <div class="input-row">
+                                <input type="number" id="vatDogru" min="0" max="15" placeholder="Doğru" required>
+                                <input type="number" id="vatYanlis" min="0" max="15" placeholder="Yanlış" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 15px;">
+                        <label for="examMood">Sınav Anındaki Duygu Durumun</label>
+                        <select id="examMood" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #d1d5db; outline: none;">
+                            <option value="Odaklanmış">🎯 Odaklanmış (Rahat ve motive)</option>
+                            <option value="Kaygılı">😰 Kaygılı (Stresli ve panik)</option>
+                            <option value="Yorgun">😴 Yorgun (Uykusuz veya enerjisiz)</option>
+                            <option value="Dikkati Dağınık">😵 Dikkati Dağınık (Kafası başka yerde)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Kaydet ve Hesapla</button>
+                </form>
+            </section>
+
+            <section class="chart-section">
+                <h2>Net Gelişim Grafiği</h2>
+                <div class="chart-container">
+                    <canvas id="netChart"></canvas>
+                    <p class="chart-placeholder" id="chartMessage">Henüz yeterli veri yok. İlk denemeni ekle!</p>
+                </div>
+
+                <h2 style="margin-top: 30px;">Ders Analizi (Zayıf Noktalar)</h2>
+                <div class="chart-container" style="height: 350px;">
+                    <canvas id="radarChart" style="display: none;"></canvas>
+                </div>
+            </section>
+            <div id="smartCoachBox" class="coach-box" style="display: none;">
+                    <strong>🧠 Akıllı Koç Analizi:</strong>
+                    <p id="coachMessage">Yeterli veri biriktiğinde analizlerin burada görünecek.</p>
+                </div>
+            
+        </div>
+    </div>
+    <section class="history-section">
+            <h2>Geçmiş Denemeler Listesi</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tarih</th>
+                            <th>Yayın</th>
+                            <th>GY Net</th>
+                            <th>GK Net</th>
+                            <th>Toplam Net</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
